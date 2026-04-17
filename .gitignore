@@ -39,3 +39,8 @@ dist/
 
 # Logs
 *.log
+
+# Local evidence/docs not for repository
+evidenciaActividad1.*
+evidenciaActividad2.*
+Pruebas.*

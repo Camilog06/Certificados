@@ -2,7 +2,6 @@ import base64
 import hashlib
 import hmac
 import json
-import os
 from typing import Iterable
 
 from fastapi import Depends, HTTPException, status
@@ -10,9 +9,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from . import crud
+from .config import settings
 from .database import get_db
 
-TOKEN_SECRET = os.getenv("TOKEN_SECRET", "certificados-dev-secret")
 security = HTTPBearer(auto_error=False)
 
 
@@ -25,7 +24,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def _sign(payload_b64: str) -> str:
-    return hmac.new(TOKEN_SECRET.encode("utf-8"), payload_b64.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.new(settings.token_secret.encode("utf-8"), payload_b64.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def create_access_token(user_id: int, username: str, role: str) -> str:
